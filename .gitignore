@@ -1,5 +1,6 @@
 .DS_Store
 *.log
+*.tsbuildinfo
 
 # Next.js app — never commit deps or build output
 cms-standalone/node_modules/
