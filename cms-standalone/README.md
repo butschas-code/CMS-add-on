@@ -1,5 +1,13 @@
 # CMS Standalone (Next.js app)
 
+From **repository root**: `cd cms-standalone && npm install && cp .env.example .env.local` — then edit `.env.local` and:
+
+```bash
+npm run dev
+```
+
+If you are **already inside** `cms-standalone/`:
+
 ```bash
 cp .env.example .env.local   # fill in Firebase + NEXT_PUBLIC_CMS_*
 npm install

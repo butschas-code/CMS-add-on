@@ -12,6 +12,20 @@ Standalone Firebase-backed editorial CMS extracted from the **Abexis** codebase.
 
 ## Quick start
 
+From the **repository root** (after `git clone`), you can use either:
+
+```bash
+cd cms-standalone && npm install && cp .env.example .env.local
+```
+
+Then edit `.env.local` (Firebase keys + `NEXT_PUBLIC_CMS_SITE_ID`), and run:
+
+```bash
+npm run dev
+```
+
+Or step by step:
+
 ```bash
 cd cms-standalone
 cp .env.example .env.local
