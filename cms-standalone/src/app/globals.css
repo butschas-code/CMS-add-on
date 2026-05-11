@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+/* Apple-inspiriert: Systemtypo, neutrale Grautöne, viel Luft, dezente Tiefe */
+:root {
+  --apple-bg: #fbfbfd;
+  --apple-bg-elevated: #ffffff;
+  --apple-bg-subtle: #f5f5f7;
+  --apple-text: #1d1d1f;
+  --apple-text-secondary: #6e6e73;
+  --apple-text-tertiary: #86868b;
+  /* Abexis Markenfarben */
+  --brand-900: #26337c;
+  --brand-500: #45b3e2;
+  --brand-900-hover: #324891;
+  --brand-500-hover: #3aa3cf;
+  /**
+   * Cards / small image tints: same hue direction, scaled by --abexis-hero-on-image-opacity.
+   * Full-bleed heroes use --abexis-hero-fullbleed-overlay instead (readable text, no washed-out layer).
+   */
+  --abexis-hero-on-image-opacity: 0.28;
+  /**
+   * Full-bleed PageHero only: scrim built with per-stop alpha : dark grey bottom-left (text legible),
+   * transitions to brand cyan #45b3e2 top-right. Do not apply a second global opacity on this layer.
+   */
+  --abexis-hero-fullbleed-overlay: linear-gradient(
+    to top right,
+    rgba(18, 18, 22, 0.94) 0%,
+    rgba(20, 20, 26, 0.92) 5%,
+    rgba(22, 24, 30, 0.9) 10%,
+    rgba(24, 28, 36, 0.86) 15%,
+    rgba(26, 32, 44, 0.81) 20%,
+    rgba(28, 38, 52, 0.76) 25%,
+    rgba(30, 44, 60, 0.7) 30%,
+    rgba(32, 50, 68, 0.64) 35%,
+    rgba(34, 58, 78, 0.58) 40%,
+    rgba(36, 66, 88, 0.52) 45%,
+    rgba(38, 76, 100, 0.47) 50%,
+    rgba(40, 86, 114, 0.42) 55%,
+    rgba(42, 98, 128, 0.38) 60%,
+    rgba(44, 110, 142, 0.35) 65%,
+    rgba(48, 124, 158, 0.33) 70%,
+    rgba(52, 138, 172, 0.32) 75%,
+    rgba(56, 152, 186, 0.34) 80%,
+    rgba(60, 166, 200, 0.36) 85%,
+    rgba(64, 176, 212, 0.38) 90%,
+    rgba(69, 179, 226, 0.42) 100%
+  );
+  --abexis-hero-overlay: linear-gradient(
+    to top right,
+    #0e0e10 0%,
+    #101012 2.5%,
+    #121214 5%,
+    #141416 7.5%,
+    #16161a 10%,
+    #18181d 12.5%,
+    #1a1a20 15%,
+    #1c1c23 17.5%,
+    #1e1e27 20%,
+    #21212b 22.5%,
+    #24242f 25%,
+    #272735 27.5%,
+    #2a2a3b 30%,
+    #2d2d41 32.5%,
+    #303147 35%,
+    #33354d 37.5%,
+    #323a54 40%,
+    #2f3f5c 42.5%,
+    #2c4564 45%,
+    #294b6c 47.5%,
+    #265175 50%,
+    #24577e 52.5%,
+    #235e86 55%,
+    #21658f 57.5%,
+    #206d98 60%,
+    #1f74a0 62.5%,
+    #1e7da9 65%,
+    #1d86b2 67.5%,
+    #1d90bb 70%,
+    #1f9ac4 72.5%,
+    #22a5ce 75%,
+    #27b0d7 77.5%,
+    #2dbbdf 80%,
+    #34c2e2 82.5%,
+    #3ac7e3 85%,
+    #3fc9e3 87.5%,
+    #42c7e2 90%,
+    #44c4e2 92.5%,
+    #45b3e2 100%
+  );
+  --brand-gradient: linear-gradient(115deg, var(--brand-900) 0%, #3550a4 42%, var(--brand-500) 100%);
+  --brand-gradient-soft: linear-gradient(135deg, rgba(38, 51, 124, 0.14) 0%, rgba(69, 179, 226, 0.12) 100%);
+  --apple-blue: var(--brand-900);
+  --apple-blue-hover: var(--brand-900-hover);
+  --apple-border: rgba(0, 0, 0, 0.06);
+  --apple-shadow: 0 4px 24px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --apple-shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+  /* Legacy / Beratung (dezent in Akzenten) */
+  --paper: var(--apple-bg);
+  --ink: var(--apple-text);
+  --brand: #1d1d1f;
+  --brand2: var(--brand-500);
+  --muted: var(--apple-text-secondary);
+  --line: rgba(0, 0, 0, 0.08);
+  --shadow: var(--apple-shadow-lg);
+  --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-sf);
+  --font-serif: var(--font-sf);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand2: var(--brand2);
+  --color-brand-900: #26337c;
+  --color-brand-500: #45b3e2;
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-sf);
+  background: var(--apple-bg);
+  background-image: radial-gradient(ellipse 120% 80% at 50% -20%, rgba(38, 51, 124, 0.09), transparent 55%),
+    radial-gradient(ellipse 90% 55% at 100% 0%, rgba(69, 179, 226, 0.08), transparent 48%),
+    radial-gradient(ellipse 70% 50% at 0% 40%, rgba(38, 51, 124, 0.05), transparent 50%),
+    linear-gradient(180deg, #fbfbfd 0%, #f3f5fb 52%, #fbfbfd 100%);
+  background-attachment: fixed;
+  color: var(--apple-text);
+}
+
+/* `background-attachment: fixed` causes jank and repaint issues on many mobile browsers. */
+@media (max-width: 767px) {
+  body {
+    background-attachment: scroll;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-500) 35%, transparent);
+}
+
+/* Überschriften-Akzent: Wortmarken mit Markenverlauf (auf hellem Grund) */
+.text-gradient-brand {
+  background-image: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Helles Gradient für dunkle Hero-Flächen */
+.text-gradient-brand-hero {
+  background-image: linear-gradient(105deg, #e8ecfc 0%, #9ee5f7 45%, var(--brand-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes home-aurora-shift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  33% {
+    transform: translate(3%, -2%) scale(1.03);
+    opacity: 0.9;
+  }
+  66% {
+    transform: translate(-2%, 2%) scale(0.98);
+    opacity: 0.95;
+  }
+}
+
+.home-aurora-blob {
+  animation: home-aurora-shift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-aurora-blob {
+    animation: none;
+  }
+}
+
+/* Sanfter «Mesh»-Layer für Sektionen */
+.apple-section-mesh {
+  position: relative;
+  isolation: isolate;
+}
+.apple-section-mesh::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 50% at 20% 30%, rgba(255, 255, 255, 0.9), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 85% 70%, rgba(69, 179, 226, 0.09), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(38, 51, 124, 0.06), transparent 50%);
+  opacity: 0.9;
+}
+
+@keyframes apple-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.01);
+  }
+}
+
+/* Partnerschaften: endloser Logo-Lauf */
+@keyframes partnership-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partnership-marquee-wrap {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+
+.partnership-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: stretch;
+  animation: partnership-marquee 55s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partnership-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+    width: 100%;
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .partnership-marquee-seg--clone {
+    display: none;
+  }
+
+  .partnership-marquee-seg {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2rem;
+    width: 100%;
+  }
+}
+
+/**
+ * PRC / Leistungen / Challenge: static gradient (no `background-position` animation).
+ * Animating a large `background-size` caused visible banding and odd overlap when scrolling
+ * past team / adjacent sections; reduced-motion was already a flat fill.
+ */
+.apple-animated-gradient {
+  background: linear-gradient(
+    120deg,
+    #f5f5f7 0%,
+    #ffffff 28%,
+    color-mix(in srgb, var(--brand-500) 10%, #ffffff) 52%,
+    color-mix(in srgb, var(--brand-900) 8%, #f0f2fa) 78%,
+    #f5f5f7 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-animated-gradient {
+    background: #f5f5f7;
+  }
+}
+
+.legacy-prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--apple-text);
+  font-family: var(--font-sf);
+}
+.legacy-prose p {
+  margin-bottom: 1rem;
+}
+.legacy-prose ul {
+  list-style-type: disc;
+  margin: 0.75rem 0 1.25rem 1.25rem;
+  padding: 0;
+}
+.legacy-prose ol {
+  list-style-type: decimal;
+  margin: 0.75rem 0 1.25rem 1.25rem;
+  padding: 0;
+}
+.legacy-prose li {
+  margin-bottom: 0.35rem;
+}
+.legacy-prose h1,
+.legacy-prose h2,
+.legacy-prose h3,
+.legacy-prose h4,
+.legacy-prose h5 {
+  font-family: var(--font-sf);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--apple-text);
+}
+.legacy-prose a {
+  color: var(--apple-blue);
+  text-decoration: none;
+}
+.legacy-prose a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legacy-prose img {
+  border-radius: 12px;
+}
+
+/* CMS blog article (editor preview + public render) */
+.blog-prose > *:first-child {
+  margin-top: 0;
+}
+.blog-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Readable measure for long-form public articles */
+.article-detail-prose-root {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.article-detail-prose-root .article-detail-prose {
+  font-size: 1.0625rem;
+}
+@media (min-width: 768px) {
+  .article-detail-prose-root .article-detail-prose {
+    font-size: 1.125rem;
+  }
+}
+
+.policy-sep {
+  border: 0;
+  border-top: 1px solid var(--apple-border);
+  margin: 2rem 0;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--apple-blue);
+  outline-offset: 3px;
+}
+
+/* Abexis Bild-Tint: einheitlicher Verlauf (unten links dunkel → oben rechts #45b3e2) */
+.abexis-tint-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.abexis-tint-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--abexis-hero-overlay);
+  opacity: var(--abexis-hero-on-image-opacity);
+}
+.abexis-tint-overlay--soft::after {
+  opacity: 0.22;
+}
+
+/**
+ * Full-bleed heroes (PageHero): strong diagonal scrim : do not share the card opacity knob.
+ */
+.abexis-hero-fullbleed-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--abexis-hero-fullbleed-overlay);
+}
+/** Extra bottom weight so headlines / copy stay on a stable dark band (still shows photo above). */
+.abexis-hero-fullbleed-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(6, 8, 14, 0.72) 0%,
+    rgba(8, 10, 18, 0.38) 35%,
+    transparent 68%
+  );
+}
+
+/** Home PageHero (mobile): tone down top-right hot spot; stays behind copy (z-2 within image stack). */
+@media (max-width: 767px) {
+  .abexis-hero-lower-vignette {
+    background:
+      radial-gradient(ellipse 100% 90% at 100% 0%, rgba(5, 8, 16, 0.55) 0%, rgba(5, 8, 16, 0.12) 48%, transparent 65%),
+      linear-gradient(180deg, rgba(4, 6, 12, 0.22) 0%, transparent 45%);
+  }
+
+  .hero-home-title-shadow {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-home-body-shadow {
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/**
+ * Karten / Hover-Layern: gleicher Farbverlauf, insgesamt transparenter als der Full-Bleed-Hero.
+ */
+.abexis-hero-image-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--abexis-hero-overlay);
+  opacity: var(--abexis-hero-on-image-opacity);
+}
+
+/** z. B. Ladegerüst / Platzhalter ohne absoluten Parent-Stack */
+.abexis-hero-gradient-surface {
+  background: var(--abexis-hero-overlay);
+}

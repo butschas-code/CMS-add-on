@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+
+# Next.js app — never commit deps or build output
+cms-standalone/node_modules/
+cms-standalone/.next/
+cms-standalone/out/
+cms-standalone/.env
+cms-standalone/.env.local
+cms-standalone/.env*.local
